@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Özür Mektubu</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #fff7fa, #fdecef);
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        border: 4px solid #e6a8b7;
+        background-color: #fff9fb;
+        padding: 30px;
+        width: 320px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .emoji {
+        font-size: 60px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .emoji:hover {
+        transform: scale(1.1);
+    }
+
+    .text {
+        margin-top: 20px;
+        display: none;
+        cursor: pointer;
+        color: #444;
+        line-height: 1.5;
+    }
+
+    .question {
+        display: none;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    .buttons {
+        display: none;
+        margin-top: 15px;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .buttons button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .yes {
+        background-color: #5cb85c;
+        color: white;
+    }
+
+    .no {
+        background-color: #d9534f;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="emoji" id="emoji">💌</div>
+
+    <div class="text" id="letter">
+        Baba,<br><br>
+        Sana saygısızlık ettiğim için gerçekten çok üzgünüm.
+        Düşünmeden konuşarak seni kırdım.
+        Sen benim için çok değerlisin.
+        Özrümü tüm kalbimle diliyorum.
+        Seni canımdan çok seviyorum...(tekrar tıkla mektuba babacığım.)
+    </div>
+
+    <div class="question" id="question">
+        Özrümü kabul eder misin?
+    </div>
+
+    <div class="buttons" id="buttons">
+        <button class="yes" id="yesBtn">Kabul ediyorum</button>
+        <button class="no" id="noBtn">Kabul etmiyorum</button>
+    </div>
+</div>
+
+<script>
+    const emoji = document.getElementById("emoji");
+    const letter = document.getElementById("letter");
+    const question = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let scale = 1; // yeşil butonun büyüklüğü
+
+    emoji.addEventListener("click", () => {
+        letter.style.display = "block";
+    });
+
+    letter.addEventListener("click", () => {
+        question.style.display = "block";
+        buttons.style.display = "flex";
+    });
+
+    noBtn.addEventListener("click", () => {
+        scale += 0.2; // her tıklamada tekrar büyür
+        yesBtn.style.transform = `scale(${scale}) rotate(-5deg)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        alert("💗Teşekkür ederim babacığım...💗");
+    });
+</script>
+
+</body>
+</html>
